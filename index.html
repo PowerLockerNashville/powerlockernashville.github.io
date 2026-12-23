@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Locker Nashville | Vending, stocked by request</title>
+<meta name="description" content="Power Locker is a vending business in Nashville, Tennessee. Request a product or ask about a machine for your location.">
+<meta property="og:title" content="Power Locker Nashville">
+<meta property="og:description" content="Nashville vending, stocked by request. Tell us what you want in the machine.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc81a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="top">
+  <header class="wrap bar">
+    <a class="brand" href="#main"><img src="favicon.svg" alt="" width="34" height="34">Power Locker</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#locations">Get a machine</a>
+      <a class="nav-cta" href="#request">Request a product</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap hero">
+    <div class="intro">
+      <h1>Power Locker Nashville</h1>
+      <p class="lede">Vending, stocked by request. Pick a slot, tell us what you want in it, and we’ll look at adding it to the machine.</p>
+      <a class="button" href="#request">Request a product</a>
+    </div>
+
+    <div class="machine" role="group" aria-label="Choose a product type to request">
+      <div class="slots">
+        <button type="button" class="slot" data-code="A1" data-type="Cold drinks" aria-pressed="false">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M25 14h30l4 7v46l-4 6H25l-4-6V21z" fill="#e5432d"/><path d="M25 14h30l2 4H23zM23 70h34l-2 3H25z" fill="#cfd5dc"/><path d="M43 27 31 46h8l-3 16 14-21h-9z" fill="#fff"/></svg>
+          <span><b>A1</b> Cold drinks</span></button>
+        <button type="button" class="slot" data-code="A2" data-type="Chips and salty snacks" aria-pressed="false">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M17 12h46l-3 28 3 28H17l3-28z" fill="#2f7de1"/><path d="M17 12h46l-.6 6H17.600zM17.600 62h44.800l.6 6H17z" fill="#1d5cb0"/><circle cx="40" cy="40" r="13" fill="#ffc81a"/><path d="M32 42q8-9 16-3" fill="none" stroke="#b97c00" stroke-width="3" stroke-linecap="round"/></svg>
+          <span><b>A2</b> Chips</span></button>
+        <button type="button" class="slot" data-code="A3" data-type="Candy and sweets" aria-pressed="false">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><g transform="rotate(-24 40 40)"><path d="m8 28 7 4-7 4 7 4-7 4 7 4-7 4h64l-7-4 7-4-7-4 7-4-7-4 7-4z" fill="#8f3fb0"/><path d="M22 28h36v24H22z" fill="#a955ca"/><path d="M28 40h24" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g></svg>
+          <span><b>A3</b> Candy</span></button>
+        <button type="button" class="slot" data-code="B1" data-type="Healthier options" aria-pressed="false">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 27c-9-7-24-2-24 15 0 15 10 28 18 28 3 0 4-1 6-1s3 1 6 1c8 0 18-13 18-28 0-17-15-22-24-15z" fill="#45a84a"/><path d="M40 27c0-7 3-13 9-17" fill="none" stroke="#c08a52" stroke-width="4" stroke-linecap="round"/><path d="M25 40c0-5 3-8 7-9" fill="none" stroke="#a5dda0" stroke-width="4" stroke-linecap="round"/></svg>
+          <span><b>B1</b> Healthier</span></button>
+        <button type="button" class="slot" data-code="B2" data-type="Everyday essentials" aria-pressed="false">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M29 20h22v10H29z" fill="#fff"/><path d="M34 11h5v9h-5zM42 11h5v9h-5z" fill="#aeb6c0"/><rect x="22" y="28" width="36" height="28" rx="6" fill="#f3f5f7"/><path d="M42 32 34 43h6l-2 9 9-12h-6z" fill="#e5432d"/><path d="M40 56v5q0 9 10 9h14" fill="none" stroke="#f3f5f7" stroke-width="4" stroke-linecap="round"/></svg>
+          <span><b>B2</b> Essentials</span></button>
+        <button type="button" class="slot" data-code="B3" data-type="Something else" aria-pressed="false">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="16" y="14" width="48" height="56" rx="5" fill="none" stroke="#ffc81a" stroke-width="3" stroke-dasharray="7 6"/><path d="M40 30v24M28 42h24" stroke="#ffc81a" stroke-width="5" stroke-linecap="round"/></svg>
+          <span><b>B3</b> Your idea</span></button>
+      </div>
+      <div class="panel">
+        <p class="display" id="display" aria-live="polite">Pick a slot</p>
+        <a class="vend" href="#request">Request</a>
+      </div>
+      <div class="tray" aria-hidden="true"></div>
+    </div>
+  </main>
+</div>
+
+<section id="request" class="wrap request">
+  <div class="request-intro">
+    <h2 id="request-title">What should we stock?</h2>
+    <div id="product-intro">
+    <p>Brand, flavor and size all help. If you know which machine you use, tell us that too.</p>
+    <p>We read requests to decide what to try next. We can’t promise every item, but asking is how it gets considered.</p>
+    </div>
+    <p id="machine-intro" hidden>Tell us about the building, how many people are there each day, and where a machine could go.</p>
+  </div>
+
+  <form id="form" novalidate>
+    <noscript><p class="status bad">This form needs JavaScript turned on.</p></noscript>
+    <fieldset class="topics">
+      <legend>What do you need?</legend>
+      <label><input type="radio" name="topic" value="Product request" checked><span>A product</span></label>
+      <label><input type="radio" name="topic" value="Machine inquiry"><span>A machine</span></label>
+    </fieldset>
+
+    <div data-for="Product request" class="group">
+      <div class="field">
+        <label for="product">Product you want</label>
+        <input id="product" name="product" required maxlength="120" aria-describedby="product-error" placeholder="Brand, flavor, size">
+        <p class="error" id="product-error"></p>
+      </div>
+      <div class="field">
+        <label for="type">Type</label>
+        <select id="type" name="type">
+          <option value="">Not sure</option>
+          <option>Cold drinks</option><option>Chips and salty snacks</option><option>Candy and sweets</option>
+          <option>Healthier options</option><option>Everyday essentials</option><option>Something else</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="location"><span id="location-label">Machine location</span> <small id="location-note">optional</small></label>
+      <input id="location" name="location" maxlength="160" aria-describedby="location-error" placeholder="Building or address">
+      <p class="error" id="location-error"></p>
+    </div>
+
+    <div class="group">
+      <div class="field">
+        <label for="name">Your name <small>optional</small></label>
+        <input id="name" name="name" autocomplete="name" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="email">Your email <small id="email-note">optional, if you’d like a reply</small></label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="160" aria-describedby="email-error">
+        <p class="error" id="email-error"></p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="message">Anything else? <small>optional</small></label>
+      <textarea id="message" name="message" rows="3" maxlength="1000"></textarea>
+    </div>
+
+    <div class="trap" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+    <button class="button dark" id="submit" type="submit">Send request</button>
+    <p class="status" id="status" role="status"></p>
+  </form>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap about-grid">
+    <h2>A Nashville vending business that asks first</h2>
+    <div>
+      <p>Power Locker runs vending in Nashville, Tennessee. The people who use a machine know best what belongs in it, so we ask them.</p>
+      <p>Send a request here and it goes to Power Locker. We use what you tell us, along with what fits the machine, to plan what goes in.</p>
+    </div>
+  </div>
+</section>
+
+<section id="locations" class="wrap locations">
+  <div>
+    <h2>Want a machine at your place?</h2>
+    <p>If you manage a workplace, gym, apartment building or another shared space in the Nashville area, send us the details and we’ll talk through whether it’s a good fit.</p>
+    <a class="button dark" href="#request" id="ask-machine">Ask about a machine</a>
+  </div>
+  <div class="checklist">
+    <h3>Helpful to include</h3>
+    <ul>
+      <li>The address and type of building</li>
+      <li>Roughly how many people are there each day</li>
+      <li>Where a machine could go, and whether there’s an outlet nearby</li>
+      <li>What people there would want to buy</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <p><strong>Power Locker Nashville</strong><br>Nashville, Tennessee</p>
+    <p id="contact" hidden></p>
+    <a href="#request">Request a product</a>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
