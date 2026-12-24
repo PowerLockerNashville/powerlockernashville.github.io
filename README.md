@@ -15,7 +15,7 @@ Until this is done, the form tells visitors that their request was not sent. You
 
 ## Edit the site
 
-- `index.html`: all wording and product types
+- `index.html`: all wording and products (each product is one line in the menu section, with its photo in `img/`)
 - `styles.css`: colors and layout
 - `config.js`: form address and contact email
 

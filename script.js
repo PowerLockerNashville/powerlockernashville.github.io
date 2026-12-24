@@ -14,7 +14,7 @@
     slots.forEach((s) => s.setAttribute("aria-pressed", String(s === match)));
     $("display").textContent = match ? `${match.dataset.code}  ${type}` : "Pick a slot";
     // Drop a copy of the chosen product into the tray.
-    $("tray").replaceChildren(...(match ? [match.querySelector("svg").cloneNode(true)] : []));
+    $("tray").replaceChildren(...(match ? [match.querySelector("img, svg").cloneNode(true)] : []));
   }
 
   function setError(id, text) {
@@ -85,6 +85,37 @@
     $("type").value = slot.dataset.type;
     showSlot(slot.dataset.type);
   }));
+  document.querySelectorAll(".item").forEach((item) => item.addEventListener("click", () => {
+    setTopic("Product request");
+    $("product").value = item.dataset.product;
+    $("type").value = item.dataset.type;
+    showSlot(item.dataset.type);
+    $("request").scrollIntoView();
+    $("product").focus({ preventScroll: true });
+  }));
+
+  // Show ten products to start; a type filter or the button reveals the rest.
+  const cards = [...document.querySelectorAll("#grid li")];
+  const chips = [...document.querySelectorAll(".chip")];
+  let expanded = false;
+  function showProducts(type) {
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = !type || card.firstElementChild.dataset.type === type;
+      card.hidden = !match || (!type && !expanded && shown >= 10);
+      if (match) shown += 1;
+    });
+    chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.filter === type)));
+    $("more").hidden = Boolean(type) || expanded;
+  }
+  chips.forEach((chip) => chip.addEventListener("click", () => showProducts(chip.dataset.filter)));
+  $("more").addEventListener("click", () => {
+    expanded = true;
+    showProducts("");
+    cards[10].firstElementChild.focus({ preventScroll: true });
+  });
+  showProducts("");
+
   $("type").addEventListener("change", (e) => showSlot(e.target.value));
   form.querySelectorAll("[name=topic]").forEach((r) => r.addEventListener("change", updateTopic));
   $("ask-machine").addEventListener("click", () => setTopic("Machine inquiry"));
