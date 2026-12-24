@@ -96,8 +96,17 @@ nav .nav-cta:hover{background:#fff;text-decoration:none}
 .steps li::before{content:counter(step);grid-row:span 2;font:400 4rem/1 var(--head)}
 .steps h3{font-size:2.125rem;line-height:1}
 
-.request-band{margin-top:-4vw}
-.request{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(2rem,6vw,5rem);padding-block:calc(4vw + 4.5rem) 5rem}
+.athlete{margin-top:-4vw;padding-block:calc(4vw + 4.5rem) 5rem}
+.athlete-grid{display:grid;grid-template-columns:minmax(0,24rem) 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.athlete-photo{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,#123e55,#1a6f91 55%,var(--sky))}
+.athlete-photo svg{height:60%;fill:#fff;opacity:.9}
+.athlete-photo img{width:100%;height:100%;object-fit:cover}
+.athlete h2{font-size:clamp(2.5rem,5.4vw,4.25rem)}
+.athlete h3{font-size:clamp(2rem,3.4vw,2.75rem);margin-top:1.25rem}
+.athlete p{font-size:1.3125rem;max-width:34rem;margin-top:.75rem;white-space:pre-line}
+.athlete .athlete-meta{color:#0b6f91;font-weight:600;margin-top:.25rem}
+.athlete .athlete-pick{border-top:2px solid var(--line);padding-top:1rem;margin-top:1.5rem}
+.request{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(2rem,6vw,5rem);padding-block:5rem}
 .request-intro p{color:#d9d9d9;margin-top:1.25rem;max-width:26rem}
 form{display:grid;gap:1.375rem;background:#fff;color:var(--ink);padding:clamp(1.25rem,3vw,2.5rem);box-shadow:0 18px 40px -24px rgb(16 29 40/.45)}
 fieldset{border:0;padding:0;margin:0;min-width:0}
@@ -137,11 +146,12 @@ textarea{resize:vertical;display:block}
 
 @media(max-width:64rem){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:52rem){
-  .pick-grid,.request,.about-grid,.locations{grid-template-columns:1fr}
+  .pick-grid,.request,.about-grid,.locations,.athlete-grid{grid-template-columns:1fr}
+  .athlete{padding-block:calc(4vw + 3rem) 3.5rem}
   .grid{grid-template-columns:repeat(3,1fr)}
   .machine{justify-self:center}
   .pick{padding-block:calc(4vw + 3rem)}
-  .request{padding-block:calc(4vw + 3rem) 3.5rem}
+  .request{padding-block:3.5rem}
   .locations{padding-block:3.5rem}
   nav a:not(.nav-cta){display:none}
 }

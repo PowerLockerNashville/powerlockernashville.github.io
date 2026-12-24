@@ -6,5 +6,16 @@ window.POWER_LOCKER = {
 
   // Optional public business email. It is shown in the footer. If formEndpoint
   // is empty, the form opens an email draft to this address instead.
-  contactEmail: ""
+  contactEmail: "",
+
+  // Athlete of the month. Leave name empty to show the "coming soon" version.
+  // Get the athlete's OK first, and a parent's if they are under 18.
+  athlete: {
+    name: "",
+    sport: "",
+    month: "",
+    blurb: "",
+    favorite: "",
+    photo: "" // e.g. "img/athlete.jpg"
+  }
 };

@@ -161,6 +161,22 @@
     }
   });
 
+  // Fill in the athlete of the month from config.js; without a name the placeholder stays.
+  const athlete = config.athlete || {};
+  if (athlete.name) {
+    const put = (id, text) => { $(id).textContent = text; $(id).hidden = !text; };
+    put("athlete-name", athlete.name);
+    put("athlete-meta", [athlete.sport, athlete.month].filter(Boolean).join(", "));
+    put("athlete-blurb", athlete.blurb || "");
+    put("athlete-pick", athlete.favorite ? `Go-to from the machine: ${athlete.favorite}` : "");
+    if (athlete.photo) {
+      const photo = new Image();
+      photo.alt = athlete.name;
+      photo.src = athlete.photo;
+      $("athlete-photo").replaceChildren(photo);
+    }
+  }
+
   if (contactEmail) {
     const link = document.createElement("a");
     link.href = `mailto:${contactEmail}`;
