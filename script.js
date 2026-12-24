@@ -13,6 +13,8 @@
     const match = slots.find((s) => s.dataset.type === type);
     slots.forEach((s) => s.setAttribute("aria-pressed", String(s === match)));
     $("display").textContent = match ? `${match.dataset.code}  ${type}` : "Pick a slot";
+    // Drop a copy of the chosen product into the tray.
+    $("tray").replaceChildren(...(match ? [match.querySelector("svg").cloneNode(true)] : []));
   }
 
   function setError(id, text) {

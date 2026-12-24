@@ -29,14 +29,19 @@
   </header>
 </div>
 <div class="top">
+  <svg class="hero-bolt" viewBox="0 0 24 48" preserveAspectRatio="none" aria-hidden="true"><path d="M21 0 0 27h11L7 48l17-29H14z"/></svg>
   <main id="main" class="wrap hero">
     <div class="intro">
-      <h1>Power Locker Nashville</h1>
+      <h1>Power Locker <span>Nashville</span></h1>
       <p class="lede">Vending, stocked by request. Pick a slot, tell us what you want in it, and we’ll look at adding it to the machine.</p>
-      <a class="button" href="#request">Request a product</a>
+      <div class="actions">
+        <a class="button" href="#request">Request a product</a>
+        <a class="button line" href="#locations">Get a machine</a>
+      </div>
     </div>
 
     <div class="machine" role="group" aria-label="Choose a product type to request">
+      <p class="marquee" aria-hidden="true"><img src="favicon.svg" alt="" width="30" height="30">Power Locker</p>
       <div class="slots">
         <button type="button" class="slot" data-code="A1" data-type="Hydration" aria-pressed="false">
           <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M34 8h12v8H34z" fill="#d9d9d9"/><path d="M34 18h12c0 6 8 8 8 16v34q0 5-5 5H31q-5 0-5-5V34c0-8 8-10 8-16z" fill="#3eb9de"/><path d="M40 38c5 7 8 10 8 15a8 8 0 0 1-16 0c0-5 3-8 8-15z" fill="#fff"/></svg>
@@ -61,12 +66,13 @@
         <p class="display" id="display" aria-live="polite">Pick a slot</p>
         <a class="vend" href="#request">Request</a>
       </div>
-      <div class="tray" aria-hidden="true"></div>
+      <div class="tray" id="tray" aria-hidden="true"></div>
     </div>
   </main>
 </div>
 
-<section id="request" class="wrap request">
+<section id="request" class="request-band">
+  <div class="wrap request">
   <div class="request-intro">
     <h2 id="request-title">What should we stock?</h2>
     <div id="product-intro">
@@ -124,18 +130,24 @@
 
     <div class="trap" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 
-    <button class="button dark" id="submit" type="submit">Send request</button>
+    <button class="button" id="submit" type="submit">Send request</button>
     <p class="status" id="status" role="status"></p>
   </form>
+  </div>
 </section>
 
 <section id="about" class="about">
-  <div class="wrap about-grid">
-    <h2>A Nashville vending business that asks first</h2>
-    <div>
+  <svg class="about-bolt" viewBox="0 0 24 48" preserveAspectRatio="none" aria-hidden="true"><path d="M21 0 0 27h11L7 48l17-29H14z"/></svg>
+  <div class="wrap">
+    <div class="about-grid">
+      <h2>A Nashville vending business that asks first</h2>
       <p>Power Locker runs vending in Nashville, Tennessee. The people who use a machine know best what belongs in it, so we ask them.</p>
-      <p>Send a request here and it goes to Power Locker. We use what you tell us, along with what fits the machine, to plan what goes in.</p>
     </div>
+    <ol class="steps">
+      <li><h3>You ask</h3><p>Pick a product type and tell us the brand, flavor or size you want.</p></li>
+      <li><h3>We look into it</h3><p>We check whether it fits the machine and what other people are asking for.</p></li>
+      <li><h3>We plan the slots</h3><p>Your requests help decide what goes in next.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -143,7 +155,7 @@
   <div>
     <h2>Want a machine at your place?</h2>
     <p>If you manage a workplace, gym, apartment building or another shared space in the Nashville area, send us the details and we’ll talk through whether it’s a good fit.</p>
-    <a class="button dark" href="#request" id="ask-machine">Ask about a machine</a>
+    <a class="button" href="#request" id="ask-machine">Ask about a machine</a>
   </div>
   <div class="checklist">
     <h3>Helpful to include</h3>
