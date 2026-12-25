@@ -13,17 +13,13 @@ GitHub Pages cannot process forms itself, so requests go through a form service.
 
 Until this is done, the form tells visitors that their request was not sent. You can also set `contactEmail` in `config.js`. It appears publicly in the footer, and the form uses it to open an email draft if there is no `formEndpoint`.
 
-## Update the athlete of the month
-
-Fill in `athlete` in `config.js` and add their photo to `img/`. Leave `name` empty to show the "coming soon" version. Get permission from the athlete first, and from a parent if they are under 18.
-
 ## Edit the site
 
 - `index.html`: all wording and products (each product is one line in the menu section, with its photo in `img/`)
 - `styles.css`: colors and layout
 - `config.js`: form address and contact email
 
-If you rename a product type, change it in both the machine slot (`data-type`) and the form's Type list.
+If you rename a product type, change it on its products (`data-type`), in the filter buttons and in the form's Type list.
 
 ## Publish
 

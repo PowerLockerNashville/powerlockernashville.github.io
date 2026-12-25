@@ -6,16 +6,7 @@
   const form = $("form");
   const status = $("status");
   const submit = $("submit");
-  const slots = [...document.querySelectorAll(".slot")];
   const isMachine = () => form.elements.topic.value === "Machine inquiry";
-
-  function showSlot(type) {
-    const match = slots.find((s) => s.dataset.type === type);
-    slots.forEach((s) => s.setAttribute("aria-pressed", String(s === match)));
-    $("display").textContent = match ? `${match.dataset.code}  ${type}` : "Pick a slot";
-    // Drop a copy of the chosen product into the tray.
-    $("tray").replaceChildren(...(match ? [match.querySelector("img, svg").cloneNode(true)] : []));
-  }
 
   function setError(id, text) {
     $(`${id}-error`).textContent = text;
@@ -80,16 +71,10 @@
     return data;
   }
 
-  slots.forEach((slot) => slot.addEventListener("click", () => {
-    setTopic("Product request");
-    $("type").value = slot.dataset.type;
-    showSlot(slot.dataset.type);
-  }));
   document.querySelectorAll(".item").forEach((item) => item.addEventListener("click", () => {
     setTopic("Product request");
     $("product").value = item.dataset.product;
     $("type").value = item.dataset.type;
-    showSlot(item.dataset.type);
     $("request").scrollIntoView();
     $("product").focus({ preventScroll: true });
   }));
@@ -116,7 +101,6 @@
   });
   showProducts("");
 
-  $("type").addEventListener("change", (e) => showSlot(e.target.value));
   form.querySelectorAll("[name=topic]").forEach((r) => r.addEventListener("change", updateTopic));
   $("ask-machine").addEventListener("click", () => setTopic("Machine inquiry"));
   document.querySelectorAll('a[href="#request"]:not(#ask-machine)').forEach((a) =>
@@ -151,7 +135,6 @@
       const sent = isMachine() ? "Inquiry sent. We’ll reply by email." : "Request sent. Thanks for telling us.";
       form.reset();
       updateTopic();
-      showSlot("");
       setStatus(sent, "good");
     } catch (error) {
       console.error(error);
@@ -161,22 +144,6 @@
     }
   });
 
-  // Fill in the athlete of the month from config.js; without a name the placeholder stays.
-  const athlete = config.athlete || {};
-  if (athlete.name) {
-    const put = (id, text) => { $(id).textContent = text; $(id).hidden = !text; };
-    put("athlete-name", athlete.name);
-    put("athlete-meta", [athlete.sport, athlete.month].filter(Boolean).join(", "));
-    put("athlete-blurb", athlete.blurb || "");
-    put("athlete-pick", athlete.favorite ? `Go-to from the machine: ${athlete.favorite}` : "");
-    if (athlete.photo) {
-      const photo = new Image();
-      photo.alt = athlete.name;
-      photo.src = athlete.photo;
-      $("athlete-photo").replaceChildren(photo);
-    }
-  }
-
   if (contactEmail) {
     const link = document.createElement("a");
     link.href = `mailto:${contactEmail}`;
@@ -185,5 +152,4 @@
     $("contact").hidden = false;
   }
   updateTopic();
-  showSlot($("type").value);
 })();
