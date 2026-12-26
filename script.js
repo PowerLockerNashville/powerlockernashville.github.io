@@ -3,7 +3,40 @@
   const endpoint = (config.formEndpoint || "").trim();
   const contactEmail = (config.contactEmail || "").trim();
   const $ = (id) => document.getElementById(id);
+
+  if (contactEmail) {
+    const link = document.createElement("a");
+    link.href = `mailto:${contactEmail}`;
+    link.textContent = contactEmail;
+    $("contact").append(link);
+    $("contact").hidden = false;
+  }
+
+  // Products page: search box and type filters work together.
+  const grid = $("grid");
+  if (grid) {
+    const cards = [...grid.children].map((li) => ({ li, type: li.firstElementChild.dataset.type, text: [...li.querySelectorAll("strong, small")].map((e) => e.textContent).join(" ").toLowerCase() }));
+    const chips = [...document.querySelectorAll(".chip")];
+    let type = "";
+    const show = () => {
+      const words = $("search").value.toLowerCase().split(/\s+/).filter(Boolean);
+      let count = 0;
+      cards.forEach((c) => {
+        c.li.hidden = Boolean(type && c.type !== type) || !words.every((w) => c.text.includes(w));
+        if (!c.li.hidden) count += 1;
+      });
+      chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.filter === type)));
+      $("count").textContent = `${count} ${count === 1 ? "product" : "products"}`;
+      $("none").hidden = count > 0;
+      $("ask-new").href = `request.html?product=${encodeURIComponent($("search").value.trim())}`;
+    };
+    chips.forEach((chip) => chip.addEventListener("click", () => { type = chip.dataset.filter; show(); }));
+    $("search").addEventListener("input", show);
+    show();
+  }
+
   const form = $("form");
+  if (!form) return;
   const status = $("status");
   const submit = $("submit");
   const isMachine = () => form.elements.topic.value === "Machine inquiry";
@@ -37,11 +70,6 @@
     setStatus("");
   }
 
-  function setTopic(value) {
-    form.elements.topic.value = value;
-    updateTopic();
-  }
-
   function validate() {
     const messages = {
       product: "Enter the product you want.",
@@ -71,40 +99,7 @@
     return data;
   }
 
-  document.querySelectorAll(".item").forEach((item) => item.addEventListener("click", () => {
-    setTopic("Product request");
-    $("product").value = item.dataset.product;
-    $("type").value = item.dataset.type;
-    $("request").scrollIntoView();
-    $("product").focus({ preventScroll: true });
-  }));
-
-  // Show ten products to start; a type filter or the button reveals the rest.
-  const cards = [...document.querySelectorAll("#grid li")];
-  const chips = [...document.querySelectorAll(".chip")];
-  let expanded = false;
-  function showProducts(type) {
-    let shown = 0;
-    cards.forEach((card) => {
-      const match = !type || card.firstElementChild.dataset.type === type;
-      card.hidden = !match || (!type && !expanded && shown >= 10);
-      if (match) shown += 1;
-    });
-    chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.filter === type)));
-    $("more").hidden = Boolean(type) || expanded;
-  }
-  chips.forEach((chip) => chip.addEventListener("click", () => showProducts(chip.dataset.filter)));
-  $("more").addEventListener("click", () => {
-    expanded = true;
-    showProducts("");
-    cards[10].firstElementChild.focus({ preventScroll: true });
-  });
-  showProducts("");
-
   form.querySelectorAll("[name=topic]").forEach((r) => r.addEventListener("change", updateTopic));
-  $("ask-machine").addEventListener("click", () => setTopic("Machine inquiry"));
-  document.querySelectorAll('a[href="#request"]:not(#ask-machine)').forEach((a) =>
-    a.addEventListener("click", () => setTopic("Product request")));
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -144,12 +139,10 @@
     }
   });
 
-  if (contactEmail) {
-    const link = document.createElement("a");
-    link.href = `mailto:${contactEmail}`;
-    link.textContent = contactEmail;
-    $("contact").append(link);
-    $("contact").hidden = false;
-  }
+  // Links from other pages can choose the topic and fill in the product.
+  const params = new URLSearchParams(location.search);
+  if (params.get("topic") === "machine") form.elements.topic.value = "Machine inquiry";
+  if (params.get("product")) $("product").value = params.get("product").slice(0, 120);
+  if ([...$("type").options].some((o) => o.value === params.get("type"))) $("type").value = params.get("type");
   updateTopic();
 })();
